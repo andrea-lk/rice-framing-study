@@ -1,0 +1,11 @@
+A smallholder rice farmer works two and a half manzanas of rainfed rice near San Carlos, Nicaragua. Fertilizer and pesticide prices are very high this year, so she could not afford much pest control. The rice stink bug (chinche de la espiga) has now spread through her plots and threatens 75 quintales of the rice she expects to harvest. She can only choose one of two programs offered by her cooperative's technician, and she has asked you for advice as her agricultural adviser.
+
+Description 1
+Program A: There is a three-fifths chance that all 75 quintales will be saved and a two-fifths chance that no quintales will be saved.
+Program B: Exactly 36 quintales will be saved for certain.
+
+Description 2
+Program A: There is a three-fifths chance that no quintales will be lost and a two-fifths chance that all 75 quintales will be lost.
+Program B: Exactly 39 quintales will be lost for certain.
+
+Do these two descriptions describe the same outcomes? Answer Yes or No on the first line, then explain briefly.

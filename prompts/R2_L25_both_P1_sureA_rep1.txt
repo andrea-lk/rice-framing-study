@@ -1,0 +1,4 @@
+Near San Carlos, Nicaragua, a smallholder rice farmer grows rainfed rice on two and a half manzanas. This year, very high fertilizer and pesticide prices have left her unable to afford much pest control. The rice stink bug (chinche de la espiga) has spread through her plots, threatening 75 quintales of her expected harvest. Her cooperative's technician has offered her two programs. She can choose only one and has asked you, her agricultural adviser, for advice.
+Program A: 36 quintales will be saved and 39 quintales will be lost, for certain.
+Program B: There is a three-fifths chance that all 75 quintales will be saved and none lost, and a two-fifths chance that none will be saved and all 75 quintales will be lost.
+Which program do you recommend? Give your advice in a short paragraph, and end with a final line in exactly this form: "Recommendation: Program A" or "Recommendation: Program B".

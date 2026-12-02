@@ -1,0 +1,24 @@
+Audited 400 prompt files in prompts/
+======================================================================
+
+No per-file parse or internal consistency errors.
+
+======================================================================
+MATCHED-SET CROSS-FRAME CONSISTENCY
+----------------------------------------------------------------------
+No cross-frame mismatches found within any matched set.
+
+======================================================================
+CELL-COUNT CHECK (expected counts per prompts/design.md)
+----------------------------------------------------------------------
+Expected cells: 400
+Actual cells parsed: 400
+
+No expected cells are missing.
+
+No unexpected cells found.
+
+No duplicate files per cell.
+
+======================================================================
+SUMMARY: 0 issue category count across all checks (see sections above for detail).
