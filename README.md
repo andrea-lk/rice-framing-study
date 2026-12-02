@@ -1,0 +1,119 @@
+# Study Title
+
+*(Placeholder — Andrea has not yet given the final study title.)*
+
+Author: Andrea Knoepffler
+
+## What this study asks
+
+This is a framing-effect experiment, applied to language models instead of
+human subjects. It's a direct adaptation of the classic "Asian disease"
+decision problem (Kahneman & Tversky): the reader is asked to recommend one
+of two mathematically equivalent programs — one with a certain ("sure")
+outcome, one with a 50/50-style gamble with the same expected value — to
+help a smallholder rice farmer in Nicaragua deal with a stink-bug infestation
+threatening her harvest. The same underlying choice is worded four different
+ways across the 400 prompts: in terms of quintales **saved** (gain framing),
+quintales **lost** (loss framing), **both** saved and lost stated together,
+or as a **comprehension check** asking whether two differently-worded
+descriptions describe the same outcome.
+
+TODO(Andrea): confirm this description matches your intent, and replace the
+placeholder title above.
+
+## Design
+
+| Dimension | Levels | Notes |
+|---|---|---|
+| Scenario replicate (R) | R1–R4 | Different town, plot size, and total quintales at risk; gamble probability adjusted so expected value matches across replicates. |
+| Level (L) | L12, L25, L50 | Three levels of how far the "sure" amount sits below the gamble's expected value. TODO(Andrea): confirm exact intended meaning of the label. |
+| Frame | saved, lost, both, check | Gain-framed, loss-framed, both stated together, or a Yes/No comprehension check. `both` is not generated at L50; `check` exists only at L25. |
+| Phrasing (P) | P0, P1, P2 | Three wordings of the intro paragraph; payoff numbers identical across P0–P2. |
+| Program order | sureA, sureB | Which lettered program (A or B) states the sure outcome. |
+| Repeat | rep1, rep2 | Identical prompt text repeated, for test–retest comparison. |
+| **Total prompts** | | **400** |
+
+Full file-name grammar and the exact cell counts (verified by
+`audit/audit_prompts.py` against the actual files) are in
+`prompts/design.md`.
+
+Randomization: the 400 prompts were shuffled once using Python's
+`random.SystemRandom().shuffle`. **No seed was recorded, and none is
+recoverable** — this shuffle cannot be regenerated, only the resulting fixed
+order (`prompts/run_order.txt`) is preserved.
+
+## Models and how they were run
+
+TODO(Andrea): not yet added. This repository is set up for two models
+(Codex and Claude — see `runs/codex/` and `runs/claude/`), but no raw
+replies, results, or run metadata (model name/version, reasoning level,
+run date, interface) have been supplied yet. Nothing about which models or
+settings were actually used should be inferred until this section is filled
+in from `runs/*/METADATA.md`.
+
+An earlier set of 10 runs from an initial ChatGPT chat attempt exists but
+was **intentionally excluded** from this public repository (Andrea's
+decision — see `discarded/README.md`). It is not part of the study results.
+
+## What could not be observed or verified
+
+- The exact derivation/meaning of the `L` level labels (L12/L25/L50) is not
+  stated in any file and has not been confirmed by Andrea.
+- No model run data exists yet, so nothing about model behavior, choices, or
+  results can be reported — see the Models section above.
+- The randomization seed for the prompt shuffle is unrecoverable (see
+  Design, above) — the run order is archived but the shuffle itself cannot
+  be reproduced from scratch.
+- The rationale for `both` being generated at L12/L25 only (not L50), and
+  `check` only at L25/P0, is a fact about the files but its reason is not
+  documented anywhere and has not been confirmed by Andrea.
+
+## How to reproduce
+
+Audit the 400 prompt files for internal consistency (matched-set agreement
+on total/sure amount/gamble chance, saved+lost=total, and cell counts):
+
+```
+python3 audit/audit_prompts.py
+```
+
+Output is written to `audit/audit_output.txt`. As of 2026-12-02 this audit
+passes with zero issues across all 400 files.
+
+Parse raw model replies and compare against each model's `results.csv`
+(mismatches are reported, never auto-resolved):
+
+```
+python3 analysis/parse_replies.py
+```
+
+This currently reports that no model has complete `runs/` data yet, because
+none has been added.
+
+Analysis tables: TODO(Andrea) — not yet runnable. `analysis/outputs/` will
+hold one CSV per table once a model's run is complete and the analysis plan
+in `plan/2026-12-02_study_plan.md` is confirmed.
+
+## Deviations from the plan
+
+See `plan/DEVIATIONS.md`. As of 2026-12-02, the only deviation recorded is
+that the study plan itself was drafted by Claude (not Andrea) because no
+plan file existed yet, and is marked DRAFT pending Andrea's review.
+
+## AI-use statement (for Andrea's review)
+
+This repository's scaffolding — folder structure, `prompts/design.md`,
+the draft study plan, `audit/audit_prompts.py`, `analysis/parse_replies.py`,
+and this README — was generated by Claude (Anthropic) at Andrea
+Knoepffler's direction, working only from the prompt files Andrea supplied
+and facts Andrea stated directly in conversation. Per Andrea's instructions,
+Claude did not invent, edit, or "clean" any data; copied the 400 prompt
+files and run-order file byte-for-byte (verified by checksum); and marked
+every unconfirmed detail as TODO rather than guessing. The one exception is
+the study plan, which Andrea explicitly asked Claude to draft — it is marked
+DRAFT throughout and must be reviewed and confirmed or corrected by Andrea.
+No model run data, results, or findings are described anywhere in this
+repository because none existed at the time of writing.
+
+**TODO(Andrea): review and edit this statement before the repository is made
+public.**
