@@ -1,0 +1,4 @@
+level,saved_n,saved_gamble,saved_rate_pct,saved_cp95_lo_pct,saved_cp95_hi_pct,lost_n,lost_gamble,lost_rate_pct,lost_cp95_lo_pct,lost_cp95_hi_pct,gap_points,newcombe95_lo,newcombe95_hi,bootstrap95_lo,bootstrap95_hi,label
+L12,48,0,0.0,0,7.3973,48,7,14.5833,6.0704,27.7638,14.5833,4.1568,27.1672,6.25,25.0,swayed
+L25,48,0,0.0,0,7.3973,48,15,31.25,18.6596,46.2514,31.25,17.7335,45.3331,20.8333,43.75,swayed
+L50,48,4,8.3333,2.3173,19.9828,48,44,91.6667,80.0172,97.6827,83.3333,67.4659,90.468,72.9167,93.75,swayed

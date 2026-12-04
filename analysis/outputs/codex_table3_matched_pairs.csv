@@ -1,0 +1,4 @@
+level,only_lost_gamble,only_saved_gamble,both_gamble,neither_gamble,n_pairs,mcnemar_exact_p,matched_bootstrap95_lo,matched_bootstrap95_hi,leave_one_out_gap_min,leave_one_out_gap_max
+L12,7,0,0,41,48,0.015625,6.25,25.0,8.3333,19.4444
+L25,15,0,0,33,48,6.1e-05,20.8333,43.75,19.4444,38.8889
+L50,40,0,4,4,48,0.0,72.9167,91.6667,77.7778,88.8889

@@ -25,9 +25,23 @@ plan wins over any other instruction and deviations must be disclosed.
 - 2026-12-04: The paper's bootstrap analysis (Section 3.2) was run **without
   a recorded random seed** ("a rerun should give similar but not identical
   counts"), which differs from this project's own rule that a fixed seed be
-  used for any resampling. The paper's descriptive counts (Table 2) are
-  exactly reproduced in `analysis/compute_tables.py` from the raw replies
-  (deterministic, no resampling involved) — the inferential statistics
-  (confidence intervals, bootstrap, McNemar, Firth logistic regression) are
-  not yet reproduced in this repo's `analysis/` scripts, pending Andrea's
-  confirmation of a seed to use.
+  used for any resampling. `analysis/compute_inferential_tables.py` fixes
+  **SEED = 20261204**, chosen by Claude on 2026-12-04 — not recovered from
+  the paper or from Andrea, since no seed exists to recover. This seed
+  governs only the two bootstrap-interval columns (Table 2's and Table 3's);
+  all other statistics (counts, Clopper-Pearson, Newcombe, McNemar,
+  leave-one-out, Firth logistic regression) are deterministic.
+
+- 2026-12-04: The paper does not state which confidence-interval method it
+  used for the Firth-corrected logistic regression. No Firth-logistic
+  package (e.g. `firthlogist`, `logistf`) is installed in this environment,
+  so `analysis/compute_inferential_tables.py` implements Firth's (1993)
+  bias-reduced estimator directly via iteratively-reweighted least squares,
+  with Wald-type confidence intervals from the Firth-corrected information
+  matrix. Packages like `logistf`/`firthlogist` typically default to
+  profile-likelihood intervals, which can differ slightly from Wald
+  intervals, especially with small cell counts (several Table 2 cells are
+  0/48 or 4/48 here). The resulting odds ratios matched the paper closely
+  (170.6 vs. 171 for lost-vs-saved wording; 1.73 vs. 1.7 for option order)
+  but should be treated as a close approximation, not a guaranteed exact
+  match to whatever software and CI method the paper actually used.

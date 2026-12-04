@@ -130,12 +130,20 @@ analysis is stated.
    future second-model test (the paper's own "Future work" item 1: "Repeat
    with several models"), or be removed/relabeled now that the paper
    confirms this was a single-model study. Ask Andrea.
-2. **Whether to implement the paper's inferential statistics** (Clopper-
-   Pearson/Newcombe intervals, scenario-stratified bootstrap, matched-pairs
-   McNemar, leave-one-out, Firth logistic regression) as scripts in
-   `analysis/`, producing CSVs in `analysis/outputs/`. Currently only the
-   raw descriptive counts and the lost-minus-saved gap are reproduced
-   (`analysis/compute_tables.py`), matching the paper's Table 2 counts
-   exactly. Building the rest requires picking a resampling seed (the
-   paper's own bootstrap wasn't seeded) and confirming that's acceptable.
-   Ask Andrea.
+
+## Resolved items
+
+- **The paper's inferential statistics are now reproduced** in
+  `analysis/compute_inferential_tables.py` (Clopper-Pearson, Newcombe,
+  scenario-stratified bootstrap with a fixed seed of Claude's choosing —
+  `20261204`, see `plan/DEVIATIONS.md` — matched-pairs McNemar, leave-one-
+  scenario-out, and a Firth logistic regression implemented via IRLS since
+  no Firth-logistic package is installed). Outputs: `analysis/outputs/
+  codex_table2_recommendation_rates.csv`, `..._table3_matched_pairs.csv`,
+  `..._table4_subgroups.csv`, `..._firth_logistic_regression.csv`. All
+  point estimates, exact McNemar p-values, and leave-one-out ranges match
+  the paper exactly; bootstrap intervals are close but not bit-identical
+  (expected, unseeded in the paper); Firth odds ratios match closely
+  (170.6 vs. paper's 171 for lost-vs-saved; 1.73 vs. 1.7 for order) with
+  Wald-type CIs that may differ slightly from the paper's unspecified CI
+  method.

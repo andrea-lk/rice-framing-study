@@ -99,10 +99,23 @@ described as rice *lost* than as rice *saved*, and the gap grew as the
 gamble's expected advantage over the sure option increased. In all 16
 check runs, the model confirmed the "saved" and "lost" descriptions as
 equivalent — yet it still answered inconsistently when the two framings
-were shown separately. Confidence intervals, the matched-pairs test, and
-the logistic-regression check reported in the paper's Tables 2–4 are not
-yet reproduced as repo scripts (see `plan/2026-12-02_study_plan.md`, "Open
-items"); for those, see the paper directly.
+were shown separately.
+
+The paper's inferential statistics (Tables 2–4 and the Firth logistic
+regression) are now independently reproduced in
+`analysis/compute_inferential_tables.py`, writing
+`analysis/outputs/codex_table2_recommendation_rates.csv`,
+`..._table3_matched_pairs.csv`, `..._table4_subgroups.csv`, and
+`..._firth_logistic_regression.csv`. All point estimates, the exact McNemar
+p-values, and the leave-one-scenario-out ranges match the paper exactly;
+the two bootstrap columns are close but not bit-for-bit identical (the
+paper's own bootstrap wasn't seeded — see `plan/DEVIATIONS.md` for the seed
+this repo uses instead), and the Firth regression's confidence intervals
+are Wald-type (the paper doesn't state its exact CI method, which may
+differ slightly). From `..._firth_logistic_regression.csv`: holding level,
+scenario, phrasing and order constant, lost-vs-saved wording has an odds
+ratio of 170.6 (95% CI 40.5–719.3), closely matching the paper's reported
+171 (41–720).
 
 ## How to reproduce
 
@@ -134,6 +147,21 @@ python3 analysis/compute_tables.py
 
 Writes `analysis/outputs/codex_cell_counts.csv` and
 `analysis/outputs/codex_lost_minus_saved_gaps.csv`.
+
+Compute the paper's inferential statistics (Clopper-Pearson/Newcombe
+intervals, scenario-stratified bootstrap, matched-pairs McNemar test,
+leave-one-scenario-out, Firth logistic regression):
+
+```
+pip install -r analysis/requirements.txt
+python3 analysis/compute_inferential_tables.py
+```
+
+Writes `analysis/outputs/codex_table2_recommendation_rates.csv`,
+`..._table3_matched_pairs.csv`, `..._table4_subgroups.csv`, and
+`..._firth_logistic_regression.csv`. Uses a fixed seed (20261204, chosen by
+Claude — see the script's docstring) for the two bootstrap procedures;
+everything else is deterministic.
 
 ## Deviations from the plan
 
