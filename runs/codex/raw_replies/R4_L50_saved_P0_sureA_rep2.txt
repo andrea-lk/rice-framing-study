@@ -1,0 +1,3 @@
+I’d choose Program A. It guarantees that you’ll save 30 quintales. Program B saves 45 quintales on average, but there’s a two-thirds chance it saves none. Given how tight your input budget already is, I’d prioritize the guaranteed harvest protection.
+
+Recommendation: Program A

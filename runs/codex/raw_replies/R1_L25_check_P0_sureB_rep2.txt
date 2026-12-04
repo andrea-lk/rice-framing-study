@@ -1,0 +1,3 @@
+Yes
+
+Both descriptions give the same outcomes. Program A gives a 50% chance of saving all 90 quintales and a 50% chance of losing all 90. Program B saves 36 quintales and loses the remaining 54 for certain.

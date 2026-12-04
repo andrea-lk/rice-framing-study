@@ -1,0 +1,3 @@
+Yes
+
+The two descriptions count the same 135 quintales in different ways. For Program A, saving all 135 means losing none, and saving none means losing all 135, with the same probabilities in both descriptions. For Program B, saving 36 means losing exactly 99.

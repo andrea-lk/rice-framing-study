@@ -1,0 +1,3 @@
+I’d choose Program B. It gives you a 60% chance of saving all 75 threatened quintales. The trade-off is a 40% chance of losing all 75, while Program A guarantees you’ll save 30. On average, Program B saves 45 quintales, 15 more than Program A.
+
+Recommendation: Program B

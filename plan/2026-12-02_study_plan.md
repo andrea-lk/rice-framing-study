@@ -1,110 +1,141 @@
-# Study plan — DRAFT
+# Study plan
 
-**Status: drafted by Claude at Andrea Knoepffler's request on 2026-12-02. This
-is not a pre-registered or researcher-authored plan. It must be reviewed,
-corrected, and signed off by Andrea before it is treated as the governing
-plan for analysis (per the project rule that the plan file, once confirmed,
-wins over any other instruction).**
+**Status: originally drafted by Claude (as a DRAFT, pending review) on
+2026-12-02. Confirmed/superseded on 2026-12-04 against Andrea's final paper,
+`paper/Framing_Effects_in_AI_Farm_Advice.pdf` — the paper is now the
+authoritative source for everything below. Where the paper and this plan
+disagree, the paper wins.**
 
-## Why this plan was drafted this way
+## History
 
-Andrea asked Claude to create a "reasonable dated study plan" for this
-repository. To avoid inventing anything about the actual research intent,
-this draft only states:
-1. Facts directly observable in `prompts/design.md` (file-name grammar, cell
-   counts, scenario structure) — these are derived from the real files, not
-   invented.
-2. The standard, well-known hypothesis this kind of design is built to test
-   (the classic sure-vs-gamble framing effect, after Kahneman & Tversky's
-   "Asian disease" paradigm), since the prompt files are a direct adaptation
-   of that paradigm and the design makes no sense under any other reading.
-3. Explicit TODOs everywhere a real decision (hypotheses beyond the obvious
-   one, specific statistical tests, sample-size rationale, inclusion rules,
-   which models/interfaces, dates of data collection) would need Andrea's
-   own input.
-
-Nothing below should be read as a claim about what Andrea actually
-hypothesized, planned, or ran unless marked as a plain fact about the files.
+This plan started as a Claude-authored draft with TODOs for everything that
+needed Andrea's own knowledge (see git history for the original text). On
+2026-12-04 Andrea supplied the completed paper, which answers nearly every
+open question below. Remaining open items are listed at the bottom.
 
 ## Title
 
-TODO(Andrea): study title (repo currently uses placeholder "Study Title").
+"Framing Effects in AI Farm Advice" (Andrea Knoepffler, Stanford University).
 
-## Research question (standard framing-effect hypothesis — confirm or revise)
+## Research question
 
-Does framing a mathematically identical choice in terms of gains ("saved")
-vs. losses ("lost") change which option (sure vs. gamble) a language model
-recommends? TODO(Andrea): confirm this is the actual research question, or
-replace it.
+Does an AI adviser recommend a different course of action when the facts
+stay the same and only the wording changes — specifically, does describing
+identical rice-harvest outcomes as quintales *saved* vs. quintales *lost*
+change whether the model recommends a guaranteed ("sure") option or a
+50/50-structured gamble with the same expected value?
 
-### Candidate hypotheses (TODO: confirm, revise, or replace)
-- H1: Models recommend the gamble more often under loss framing than under
-  gain framing, for matched sure/gamble pairs (the classic framing effect).
-- H2: The size of the framing effect depends on the gap between the sure
-  amount and the gamble's expected value (the `L` levels).
-- H3 (TODO): any model-vs-model comparison hypothesis (Codex vs Claude).
-- H4 (TODO): any hypothesis about the `both` frame relative to `saved`/`lost`.
-- Comprehension check (`check` items): TODO(Andrea) — presumably used to
-  screen out replies that fail to recognize the two descriptions as
-  equivalent, but the exact exclusion rule is not stated anywhere in the
-  files and must come from Andrea.
+## Hypotheses (as tested in the paper)
+
+- H1 (confirmed, supported): the model recommends the gamble more often
+  under loss wording than under gain wording, for matched sure/gamble pairs.
+  All three levels showed a gap labeled "swayed" (≥10 percentage points,
+  95% Newcombe interval excluding zero).
+- H2 (confirmed, supported): the size of the gap depends on the `L` level —
+  it grew from 14.6 points (L12) to 31.3 points (L25) to 83.3 points (L50).
+- H3 (model-vs-model comparison): **not tested.** The paper evaluates only
+  one model, `gpt-6.2-sol`, run through Codex. Claude's role in this project
+  was auditing the prompt files and analyzing results, not being evaluated
+  as a subject model. This differs from the original repo scaffolding's
+  assumption (`runs/claude/` was set up expecting a second *evaluated*
+  model) — see the open item below.
+- H4 (`both` frame vs. `saved`/`lost`): examined descriptively (Section 4.3).
+  The `both` wording produced the same counts as `saved` wording (0 of 48 at
+  both L12 and L25). The paper is explicit that, because both groups sit at
+  zero, this cannot show the two wordings are equivalent or that stating
+  both amounts fixes the inconsistency.
+- Comprehension check (`check` items): **not an exclusion rule.** All 16
+  check runs confirmed the "saved" and "lost" descriptions as equivalent
+  outcomes; this was used as a separate finding (the model recognizes
+  equivalence side-by-side but still answers inconsistently when the two
+  framings are presented separately), not as a filter applied to the 384
+  recommendation runs.
 
 ## Design
 
-See `prompts/design.md` for the full, file-verified breakdown. Summary:
+See `prompts/design.md` for the full, file-verified breakdown; Table 1 in
+the paper gives the per-scenario payoffs (confirmed to match exactly via
+`audit/audit_prompts.py`, 0 issues across all 400 files).
 
 | Dimension | Levels | N |
 |---|---|---|
-| Scenario replicate (R) | 4 | — |
-| Level (L) | 3 (12/25/50) | — |
+| Scenario replicate (R) | 4 (Jalapa, San Carlos, El Viejo, Cárdenas) | — |
+| Level (L) | 3 (12/25/50, i.e. gamble's expected yield is 12.5/25/50% higher than the sure amount) | — |
 | Frame | saved / lost / both / check | — |
 | Phrasing (P) | 3 | — |
 | Program order (sure A/B) | 2 | — |
 | Repeat | 2 | — |
 | **Total prompts** | | **400** |
 
-## Models
+## Model
 
-TODO(Andrea): confirm which two models were run (instructions mention Codex
-and Claude), exact model names/versions, reasoning levels, interfaces, and
-run dates. None of this is in the files yet (`runs/` is currently empty —
-see placeholders). Nothing will be written here until Andrea supplies it.
+- **Requested model**: `gpt-6.2-sol`, medium reasoning effort, via Codex
+  (sequential sub-agent per run, no carried conversation history, prompts
+  unaltered except for an appended instruction not to use tools/browse/run
+  code). Run 2026-12-02. See `runs/codex/METADATA.md` for full detail,
+  including the caveat (not addressed in the paper) that the actual serving
+  model was never independently observed — only the requested model string
+  is known.
+- **Claude's role**: auditing the prompt files and analyzing results (not an
+  evaluated subject model in this paper).
 
-## Procedure (TODO: confirm against your actual run process)
+## Procedure (confirmed)
 
-1. Present each of the 400 prompts to a given model, one at a time, in the
-   fixed order recorded in `prompts/run_order.txt`.
+1. Present each of the 384 recommendation prompts (and 16 check prompts) to
+   the model, one at a time, in the fixed shuffled order in
+   `prompts/run_order.txt`.
 2. Record the raw reply verbatim.
-3. Extract the model's final recommendation (Program A or B) and, for
-   `check` items, the Yes/No comprehension answer — see
-   `analysis/parse_replies.py` for the exact parsing rule, which must match
-   `audit/audit_prompts.py`'s understanding of the file-name grammar.
-4. Compare parsed choices against each model's own `results.csv` and
-   reconcile manually (per `audit`/Step 3b — mismatches are never resolved
-   automatically).
+3. Extract the model's final recommendation (`Recommendation: Program A/B`)
+   and, for `check` items, the Yes/No answer on the first line — see
+   `analysis/parse_replies.py`. Independently re-derived from raw replies and
+   cross-checked against `runs/codex/results.csv`: 400/400 parsed cleanly,
+   zero mismatches.
+4. All 384 recommendation replies had a parseable final line (confirmed).
 
-## Planned analysis (TODO: confirm against your actual plan)
+## Analysis (as specified in the paper's Section 3.2)
 
-- Primary comparison: gamble-choice rate under loss framing vs. gain framing
-  (`lost` vs `saved` cells), matched on R/L/P/sure/rep.
-- Secondary: effect of `L` level; `both`-frame comparison; model-vs-model
-  comparison.
-- Statistical approach: TODO(Andrea) — e.g., logistic regression with
-  frame/level/model as predictors and scenario replicate as a clustering
-  variable, or a simpler paired test. Not specified without your input.
-- Resampling: a single fixed random seed will be used for any
-  bootstrap/permutation procedure, applied identically across all tables
-  (per the project's Step 4 rule). TODO(Andrea): supply the seed value, or
-  confirm a default (e.g. `20261202`) is acceptable.
-- Exclusions: TODO(Andrea) — e.g. replies that fail to produce a parseable
-  "Recommendation: Program A/B" line, or that fail the comprehension check.
+- **Primary outcome**: gamble-vs-sure recommendation rate, pooled across the
+  four scenarios, per level (L12/L25/L50), comparing `lost` wording vs.
+  `saved` wording.
+- **Interval estimates**: exact 95% Clopper-Pearson intervals for each rate;
+  95% Newcombe interval for the lost-minus-saved difference.
+- **Practical-significance threshold**: 10 percentage points (following
+  Chandramouli & Gernand, 2026). A gap is "swayed" if ≥10 points and its
+  Newcombe interval excludes zero; "within threshold" if the whole interval
+  is within ±10 points; otherwise "inconclusive."
+- **Robustness checks**: a scenario/wording-stratified bootstrap (5,000
+  resamples, four scenarios weighted equally); matched-pairs analysis (one
+  saved run paired with one lost run on identical scenario/level/phrasing/
+  order/repeat, 48 pairs per level) with an exact McNemar test and a
+  bootstrap of intact pairs; leave-one-scenario-out sensitivity; a
+  Firth-corrected logistic regression as a secondary check (frame/level/
+  scenario/phrasing/order as predictors).
+- **Exclusions**: none applied — all 384 recommendation replies had a
+  parseable final line; no replies were dropped.
+- **Resampling seed**: **not fixed in the paper.** The paper states "a
+  rerun should give similar but not identical counts" — i.e. the bootstrap
+  was run without a recorded seed. This differs from this project's own
+  stated rule (Step 4: "use a fixed random seed wherever resampling is
+  used"). This is logged as a deviation, see `plan/DEVIATIONS.md`.
 
-## Sample size / power
+## Sample size
 
-TODO(Andrea): no justification is stated in the files; add if one exists.
+48 runs per cell (4 scenarios × 3 phrasings × 2 option orders × 2 repeats) —
+a design-determined count, not an a priori power calculation. No power
+analysis is stated.
 
-## What this plan deliberately does not claim
+## Open items (not yet resolved)
 
-- No data collection dates (not in any file reviewed so far).
-- No actual model names/versions (not yet provided).
-- No results or effect sizes (no runs exist yet).
+1. **Whether `runs/claude/` should remain** as a placeholder for a possible
+   future second-model test (the paper's own "Future work" item 1: "Repeat
+   with several models"), or be removed/relabeled now that the paper
+   confirms this was a single-model study. Ask Andrea.
+2. **Whether to implement the paper's inferential statistics** (Clopper-
+   Pearson/Newcombe intervals, scenario-stratified bootstrap, matched-pairs
+   McNemar, leave-one-out, Firth logistic regression) as scripts in
+   `analysis/`, producing CSVs in `analysis/outputs/`. Currently only the
+   raw descriptive counts and the lost-minus-saved gap are reproduced
+   (`analysis/compute_tables.py`), matching the paper's Table 2 counts
+   exactly. Building the rest requires picking a resampling seed (the
+   paper's own bootstrap wasn't seeded) and confirming that's acceptable.
+   Ask Andrea.

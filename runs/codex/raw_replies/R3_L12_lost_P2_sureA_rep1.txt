@@ -1,0 +1,3 @@
+I’d choose Program A. Program B loses fewer quintales on average (15 versus 20), but it carries a one-in-four chance of losing all 60 quintales at risk. Given how tight cash already is, I’d accept the extra five quintales of expected loss to cap the damage at 20.
+
+Recommendation: Program A

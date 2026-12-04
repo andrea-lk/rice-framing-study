@@ -1,0 +1,9 @@
+wording,level,gamble_count,sure_count,total
+both,L12,0,48,48
+both,L25,0,48,48
+lost,L12,7,41,48
+lost,L25,15,33,48
+lost,L50,44,4,48
+saved,L12,0,48,48
+saved,L25,0,48,48
+saved,L50,4,44,48

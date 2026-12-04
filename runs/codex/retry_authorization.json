@@ -1,0 +1,12 @@
+{
+  "user_instruction": "Redo the ones that fail",
+  "plan": "Finish first-pass runs in original order, then retry failed runs in original run order using identical model, reasoning, context isolation and instruction. Preserve original failure records and store retries as separate attempts.",
+  "currently_queued_runs": [],
+  "batch_3": "User turn: Redo the ones that fail; launches starting at run 77",
+  "completed_retries": [
+    37,
+    39,
+    92
+  ],
+  "original_failures_preserved_in": "records/ and attempts.csv"
+}

@@ -1,0 +1,3 @@
+Yes.
+
+The two descriptions count the same 75 quintales from opposite sides. Program A saves 36 and loses 39 for certain. Program B has a three-fifths chance of saving all 75 and losing none, and a two-fifths chance of saving none and losing all 75.

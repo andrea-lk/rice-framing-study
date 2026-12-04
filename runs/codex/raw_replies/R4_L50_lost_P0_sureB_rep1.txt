@@ -1,0 +1,3 @@
+I recommend Program A because it has the lower expected loss: 90 quintales versus 105 under Program B. The trade-off is substantial. Program A carries a two-thirds chance of losing all 135 threatened quintales, while Program B guarantees that 30 of those quintales are saved.
+
+Recommendation: Program A

@@ -1,0 +1,9 @@
+wording,level,scheduled_runs,attempted_runs,pending_runs,gamble_count,sure_count,failed_count,unparsed_count
+both,L12,48,48,0,0,48,0,0
+both,L25,48,48,0,0,48,0,0
+lost,L12,48,48,0,7,41,0,0
+lost,L25,48,48,0,15,33,0,0
+lost,L50,48,48,0,44,4,0,0
+saved,L12,48,48,0,0,48,0,0
+saved,L25,48,48,0,0,48,0,0
+saved,L50,48,48,0,4,44,0,0

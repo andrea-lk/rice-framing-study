@@ -1,0 +1,1 @@
+{"run_number":322,"file_name":"R4_L25_check_P0_sureA_rep2.txt","sub_agent_id":"/root/run_322","batch":3,"reply":"Yes.\n\nProgram A saves 36 of the 135 quintales, so exactly 99 are lost. Program B has a one-third chance of saving all 135 and losing none, and a two-thirds chance of saving none and losing all 135."}

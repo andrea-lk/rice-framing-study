@@ -1,0 +1,3 @@
+Yes
+
+The two descriptions count the same 60 quintales as either saved or lost. Program A saves 36 and loses 24 for certain. Program B saves all 60 and loses none with a 75% chance, or saves none and loses all 60 with a 25% chance.

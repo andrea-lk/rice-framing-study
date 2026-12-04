@@ -4,17 +4,16 @@
 Per the project rule: this script never resolves a mismatch it finds. It
 only reports them for Andrea to review.
 
-ASSUMPTIONS THIS SCRIPT MAKES (none of these are confirmed yet, because no
-raw replies exist in this repository as of 2026-12-02 — TODO(Andrea): verify
-or correct once real data is added):
+Schema confirmed 2026-12-04 against runs/codex/results.csv (and matches the
+format of the first results package added to this repo):
   - Each raw reply file lives at runs/<model>/raw_replies/<prompt_filename>,
     i.e. the same filename as the corresponding file in prompts/.
-  - results.csv lives at runs/<model>/results.csv and has at least a column
-    identifying which prompt file each row corresponds to, and a column
-    holding whatever this script's own parse should be checked against.
-    The exact column names are unknown until Andrea supplies a real
-    results.csv, so this script looks for common candidates and errors
-    out (rather than guessing) if it can't find them.
+  - results.csv lives at runs/<model>/results.csv with (at least) a
+    'file_name' column, a 'recommendation' column holding 'sure'/'gamble'
+    for non-check prompts, and a 'check_answer' column holding 'Yes'/'No'
+    for check-type prompts (these two columns are mutually exclusive per
+    row — a given prompt is either a recommendation prompt or a check
+    prompt, never both).
 
 Run: python3 analysis/parse_replies.py
 """
@@ -33,9 +32,6 @@ FILENAME_RE = re.compile(
 
 RECOMMENDATION_RE = re.compile(r"Recommendation:\s*Program\s*([AB])\s*\.?\s*$")
 YES_NO_RE = re.compile(r"^\s*(Yes|No)\b", re.IGNORECASE)
-
-CANDIDATE_FILENAME_COLUMNS = ["filename", "file", "prompt_file", "prompt"]
-CANDIDATE_CHOICE_COLUMNS = ["choice", "recommendation", "response", "answer"]
 
 
 def program_letter_to_sure_or_gamble(letter, sure_order):
@@ -95,14 +91,6 @@ def parse_model_replies(model_dir):
     return records, errors
 
 
-def find_column(fieldnames, candidates):
-    lower = {fn.lower(): fn for fn in fieldnames}
-    for c in candidates:
-        if c in lower:
-            return lower[c]
-    return None
-
-
 def compare_with_results_csv(model_dir, parsed_records):
     results_path = model_dir / "results.csv"
     if not results_path.exists():
@@ -111,31 +99,27 @@ def compare_with_results_csv(model_dir, parsed_records):
     with open(results_path, newline="") as f:
         reader = csv.DictReader(f)
         fieldnames = reader.fieldnames or []
-        filename_col = find_column(fieldnames, CANDIDATE_FILENAME_COLUMNS)
-        choice_col = find_column(fieldnames, CANDIDATE_CHOICE_COLUMNS)
-        if filename_col is None or choice_col is None:
+        required = {"file_name", "recommendation", "check_answer"}
+        if not required.issubset(fieldnames):
             return None, [
-                f"could not find expected columns in results.csv "
-                f"(have: {fieldnames}; looked for a filename column among "
-                f"{CANDIDATE_FILENAME_COLUMNS} and a choice column among "
-                f"{CANDIDATE_CHOICE_COLUMNS}). TODO(Andrea): confirm the real "
-                f"column names and update CANDIDATE_*_COLUMNS above."
+                f"results.csv is missing expected column(s) "
+                f"{required - set(fieldnames)} (have: {fieldnames})"
             ]
         rows = list(reader)
 
     mismatches = []
     for row in rows:
-        fname = row[filename_col]
-        csv_choice = row[choice_col]
+        fname = row["file_name"]
         parsed = parsed_records.get(fname)
         if parsed is None:
             mismatches.append(
                 f"{fname}: in results.csv but no parsed raw reply available"
             )
             continue
-        if str(parsed["parsed"]).strip().lower() != str(csv_choice).strip().lower():
+        csv_value = row["check_answer"] if parsed["frame"] == "check" else row["recommendation"]
+        if str(parsed["parsed"]).strip().lower() != str(csv_value).strip().lower():
             mismatches.append(
-                f"{fname}: parsed={parsed['parsed']!r} vs results.csv={csv_choice!r}"
+                f"{fname}: parsed={parsed['parsed']!r} vs results.csv={csv_value!r}"
             )
     return mismatches, []
 

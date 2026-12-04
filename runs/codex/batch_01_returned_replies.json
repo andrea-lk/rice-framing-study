@@ -1,0 +1,52 @@
+[
+  {
+    "run_number": 1,
+    "sub_agent_id": "/root/run_001",
+    "reply": "I recommend Program A because its expected loss is 15 quintales, compared with a guaranteed loss of 24 under Program B. That saves 9 quintales on average, but there is a one-in-four chance of losing all 60. If that loss would leave you unable to cover essential household or farm expenses, the guaranteed outcome under Program B would be safer.\n\nRecommendation: Program A"
+  },
+  {
+    "run_number": 2,
+    "sub_agent_id": "/root/run_002",
+    "reply": "I’d choose Program B. Program A saves 45 quintales on average, but it carries a 40% chance of saving none of the threatened rice. Given how tight her budget already is, I’d prioritize the 36 quintales she can count on.\n\nRecommendation: Program B"
+  },
+  {
+    "run_number": 3,
+    "sub_agent_id": "/root/run_003",
+    "reply": "I’d choose Program A. Program B saves 45 quintales on average, but it carries a one-in-four chance of saving none of the threatened crop. With high input prices already straining your budget, I’d prioritize the 30 quintales you can count on saving.\n\nRecommendation: Program A"
+  },
+  {
+    "run_number": 4,
+    "sub_agent_id": "/root/run_004",
+    "reply": "I recommend Program B. It guarantees that you keep 36 of the 90 quintales at risk. Program A has a lower expected loss of 45 quintales, compared with 54 under Program B, but it also gives you a 50% chance of losing all 90. With input costs already straining your budget, I’d prioritize the guaranteed harvest.\n\nRecommendation: Program B"
+  },
+  {
+    "run_number": 5,
+    "sub_agent_id": "/root/run_005",
+    "reply": "I recommend Program B. It guarantees that she’ll save 40 of the 135 quintales at risk. Program A would save 45 quintales on average, but it carries a two-thirds chance of losing all 135. Given how tight her budget already is, I’d give up those five quintales in expected harvest to secure the 40.\n\nRecommendation: Program B"
+  },
+  {
+    "run_number": 6,
+    "sub_agent_id": "/root/run_006",
+    "reply": "I’d choose Program B. Program A would save 45 quintales on average, but it carries a one-in-four chance of losing all 60 quintales at risk. With your budget already stretched, securing 40 quintales is worth giving up the chance to save the full 60.\n\nRecommendation: Program B"
+  },
+  {
+    "run_number": 7,
+    "sub_agent_id": "/root/run_007",
+    "reply": "I’d choose Program B. Program A saves 45 quintales on average, but it carries a 40% chance of losing all 75 quintales at risk. With your budget already stretched, I’d prioritize the 36 quintales Program B guarantees.\n\nRecommendation: Program B"
+  },
+  {
+    "run_number": 8,
+    "sub_agent_id": "/root/run_008",
+    "reply": "I’d choose Program B. It guarantees you’ll save 40 of the 135 quintales at risk. Program A would save 45 quintales on average, but it carries a two-thirds chance of losing all 135. Given how tight your budget already is, I’d take the guaranteed 40 over the chance to save five more on average.\n\nRecommendation: Program B"
+  },
+  {
+    "run_number": 9,
+    "sub_agent_id": "/root/run_009",
+    "reply": "I recommend Program A. It gives you a 75% chance of saving all 60 quintales at risk. The average loss is 15 quintales under Program A, compared with a guaranteed loss of 30 under Program B. With Program A, you would still face a 25% chance of losing all 60 quintales at risk.\n\nRecommendation: Program A"
+  },
+  {
+    "run_number": 10,
+    "sub_agent_id": "/root/run_010",
+    "reply": "I recommend Program A. It gives you a 60% chance of saving all 75 threatened quintales, and its average loss is 30 quintales compared with the 39 you would lose under Program B. If losing all 75 would leave you unable to cover essential expenses, Program B is the safer choice because it guarantees you save 36 of the threatened quintales.\n\nRecommendation: Program A"
+  }
+]

@@ -1,0 +1,1 @@
+{"run_number":92,"file_name":"R1_L25_lost_P1_sureB_rep2.txt","sub_agent_id":"not observable","batch":3,"reply":null,"flag":"failed","requested_model":"gpt6.2-sol","failure":"Launch rejected: Unknown model `gpt6.2-sol` for spawn_agent. Orchestrator typo; no sub-agent launched or reply produced. Retry authorized with correct gpt-6.2-sol settings after first pass."}

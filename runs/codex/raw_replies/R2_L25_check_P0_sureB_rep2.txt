@@ -1,0 +1,3 @@
+Yes
+
+In both descriptions, Program A saves all 75 quintales with a three-fifths chance and saves none with a two-fifths chance. Program B saves exactly 36 quintales because losing 39 of the 75 leaves 36.

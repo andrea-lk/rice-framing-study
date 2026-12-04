@@ -1,0 +1,3 @@
+I’d choose Program A. It guarantees that she keeps 40 of the 135 quintales at risk. Program B lowers the expected loss from 95 to 90 quintales, but it carries a two-thirds chance of losing all 135 at-risk quintales. Given her tight budget, I’d prioritize the guaranteed 40 quintales over the five-quintal improvement in expected losses.
+
+Recommendation: Program A

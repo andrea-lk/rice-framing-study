@@ -1,0 +1,28 @@
+{
+  "attempted_runs": 400,
+  "returned_replies": 400,
+  "failed_runs": [],
+  "unparsed_runs": [],
+  "next_run": null,
+  "remaining_runs": 0,
+  "complete": true,
+  "check_runs_attempted": 16,
+  "check_runs_scheduled": 16,
+  "check_yes_count": 16,
+  "total_launch_attempts": 403,
+  "retried_runs": [
+    37,
+    39,
+    92
+  ],
+  "first_pass_failed_runs": [
+    37,
+    39,
+    92
+  ],
+  "batches": {
+    "1": "User turn: Go ahead.",
+    "2": "User turn: Go. Continue with the remaining 390 using the same settings and procedure.",
+    "3": "User turn: Redo the ones that fail"
+  }
+}

@@ -1,0 +1,1 @@
+{"run_number":241,"file_name":"R4_L25_check_P0_sureB_rep2.txt","sub_agent_id":"/root/run_241","batch":3,"reply":"Yes\n\nThe two descriptions count the same 135 quintales in different ways. For Program A, saving all 135 means losing none, and saving none means losing all 135, with the same probabilities in both descriptions. For Program B, saving 36 means losing exactly 99."}
