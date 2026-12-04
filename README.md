@@ -56,8 +56,8 @@ observed by the run tooling — only the requested model string is known.
 results — Claude was not evaluated as a subject model.** This repository was
 originally scaffolded expecting a second evaluated model (`runs/claude/`),
 based on an earlier description of the plan; the final paper confirms this
-is a single-model study. Whether `runs/claude/` stays as a placeholder for
-possible future work, or is removed, is open — see `plan/DEVIATIONS.md`.
+is a single-model study, so that placeholder has been removed (see
+`plan/DEVIATIONS.md`).
 
 An earlier set of 10 runs from an initial ChatGPT chat attempt exists but
 was **intentionally excluded** from this public repository (Andrea's

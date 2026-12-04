@@ -18,9 +18,9 @@ plan wins over any other instruction and deviations must be disclosed.
   scaffolding, which set up `runs/claude/` expecting a second evaluated
   model — see Step 1(d) in the original repo-building instructions, which
   asked for raw replies/results/notes "for each model: Codex and Claude."
-  `runs/claude/` is left in place as a placeholder pending Andrea's
-  confirmation of whether it represents possible future work or should be
-  removed.
+  `runs/claude/` was left in place pending Andrea's confirmation of whether
+  it represented possible future work or should be removed. Andrea confirmed
+  on 2026-12-04 it can go; `runs/claude/` has been removed from the repo.
 
 - 2026-12-04: The paper's bootstrap analysis (Section 3.2) was run **without
   a recorded random seed** ("a rerun should give similar but not identical

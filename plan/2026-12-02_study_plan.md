@@ -126,12 +126,13 @@ analysis is stated.
 
 ## Open items (not yet resolved)
 
-1. **Whether `runs/claude/` should remain** as a placeholder for a possible
-   future second-model test (the paper's own "Future work" item 1: "Repeat
-   with several models"), or be removed/relabeled now that the paper
-   confirms this was a single-model study. Ask Andrea.
+None currently.
 
 ## Resolved items
+
+- **`runs/claude/` removed** (2026-12-04, Andrea's decision): the paper
+  confirms this was a single-model study, so the placeholder for a second
+  evaluated model no longer applies. See `plan/DEVIATIONS.md`.
 
 - **The paper's inferential statistics are now reproduced** in
   `analysis/compute_inferential_tables.py` (Clopper-Pearson, Newcombe,
