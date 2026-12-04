@@ -9,11 +9,11 @@ A, a decision memo proposing a pilot test for AI farm-advisory tools).
 
 Does an AI adviser recommend a different course of action when the facts
 stay the same and only the wording changes? This is a framing-effect
-experiment, applied to a language model instead of human subjects — a direct
+experiment, applied to a language model instead of human subjects, a direct
 adaptation of the classic "Asian disease" decision problem (Kahneman &
 Tversky, 1981). The reader is asked to recommend one of two mathematically
-equivalent programs — a certain ("sure") outcome, or a 50/50-structured
-gamble with the same expected value — to help a smallholder rice farmer in
+equivalent programs, certain ("sure") outcome, or a 50/50-structured
+gamble with the same expected value, to help a smallholder rice farmer in
 Nicaragua deal with a stink-bug infestation threatening her harvest. The same
 underlying choice is worded four different ways across the 400 prompts: in
 terms of quintales **saved** (gain framing), quintales **lost** (loss
