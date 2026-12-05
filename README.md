@@ -183,8 +183,4 @@ This repository's scaffolding — folder structure, `prompts/design.md`,
 or "clean" any data; copied all prompt files and raw replies byte-for-byte
 (verified by checksum); independently re-parsed every raw reply and
 cross-checked it against the provided results, reporting (not resolving)
-any mismatch; and marked unconfirmed details as TODO. The study plan
-(`plan/2026-12-02_study_plan.md`) was initially Claude-drafted pending
-review, then reconciled against the final paper once it was supplied.
-
-**TODO(Andrea): review this statement before the repository is made public.**
+any mismatch; and marked unconfirmed details as TODO. 
